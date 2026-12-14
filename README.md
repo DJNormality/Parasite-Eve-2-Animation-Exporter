@@ -1,30 +1,72 @@
 <img width="1484" height="912" alt="msedge_RskjIckbxR" src="https://github.com/user-attachments/assets/60b6d0a0-ea2e-4c51-8230-ad904e40dbb2" />
+PE2 ANIMATION STUDIO - QUICK README
+===================================
+
+View and export Parasite Eve 2 (PS1) character models and animations.
+Runs offline. Your files never leave your computer.
 
 
-1. **Open files…** (or drag and drop) `STAGE0.CDF`, any other `STAGEx.CDF`, or dumped
-   `.pkg` / `.pe2pkg` files. You can load several at once. Load STAGE0 as well, so that
-   cutscene animations from STAGE1–5 can find Aya's model.
-   
-2. **Browse:** lists every package with skinned models or animations. Click a package to
-   see its animation groups. Each group has a model-pairing dropdown (Auto, or any loaded
-   model with the same bone count). Use the checkboxes to export single animations as
-   GLB, or export a JSON keyframe dump. Double-click a row to preview it.
-   
-3. **Preview:** a textured WebGL player.
-   - Mouse: drag to orbit, right-drag (or Shift-drag) to pan, scroll to zoom.
-   - Keys: Space plays or pauses, ← → step one frame, ↑ ↓ change animation, F frames
-     the model.
-   - Display: scrub bar, speed, "loop cycle only", Textured / Shaded / Wire, bones
-     overlay, grid.
-   - Saving: "Export this anim", "Export group", and a PNG snapshot button.
-   
-4. **Batch export:**
-   - Pick sources and a scope: all packages with animations, models only, both, or a
-     block list such as `135-246, 1317`.
-   - Options: GLB and/or JSON, textures, extra `_loop` clips, one GLB per animation,
-     FPS, scale, and which Aya outfit to use for her move sets.
-   - **Export to folder…** writes files straight to disk (Chrome/Edge). **Download ZIP**
-     works in any browser.
-   - Exporting all of STAGE0 takes about 15 s and produces 260 files.
+START
+-----
+1. Double-click PE2_Animation_Studio.exe.
+   If Windows says "Windows protected your PC", click More info, then Run anyway.
+   (The exe isn't code-signed.)
+2. Click "Open files..." or drag files into the window:
+     STAGE0.CDF        - all the character models and most animations
+     STAGE1-5.CDF      - cutscene animations (load STAGE0 too, for Aya's model)
+     *.pkg / *.pe2pkg  - packages already dumped by Parasite2_cdf or PE2Ex04
+3. Close the window when you're done. The program closes with it.
 
-The CLI (`pe2anim.py`) produces the same files and is handy for scripting.
+
+TABS
+----
+BROWSE
+  Click a package to see its animations.
+  Model dropdown - pick which model the animations play on (Aya's outfits, etc.).
+  Export GLB      - model + all animations in one file.
+  Export checked  - only the animations you ticked.
+  JSON            - raw keyframe dump.
+  Double-click any row to preview it.
+
+PREVIEW
+  Mouse: drag = orbit, right-drag = pan, wheel = zoom
+  Keys:  Space = play/pause, Left/Right = step a frame,
+         Up/Down = previous/next animation, F = frame the model
+  Options: speed, loop cycle only, Textured / Shaded / Wire, bones, grid
+  Buttons: Export this anim, Export group, PNG snapshot
+
+BATCH EXPORT
+  1. Tick the sources to use.
+  2. Choose what to export: all animated packages, models only, both,
+     or a block list such as 135-246, 1317.
+  3. Set the options: GLB / JSON, textures, loop clips, one file per animation,
+     FPS (default 30), scale (default 0.001 = metres), Aya outfit.
+  4. Click "Export to folder..." or "Download ZIP".
+  All of STAGE0 takes about 15 seconds and makes 260 files.
+
+
+USING THE FILES
+---------------
+.glb  - Opens in Blender (File > Import > glTF 2.0), Noesis, three.js, etc.
+        You get a textured, skinned mesh. Each animation is a clip named animNNN.
+        Clips named animNNN_loop hold just the repeating cycle.
+.json - Every keyframe per bone (frame, translation, rotation), plus the raw key words.
+
+
+HANDY BLOCKS IN STAGE0
+----------------------
+128, 131, 249, 252, 255   Aya's models (outfits)
+135 - 246                 Aya's move sets (one per weapon)
+1317 and up               enemies and NPCs (model + animations together)
+
+
+KNOWN LIMITS
+------------
+- The 30 fps playback rate is assumed, not confirmed. Change it in Batch if
+  motion looks too fast or too slow.
+- Blending between moves (when the game cuts one move into another) isn't
+  reproduced. Each clip plays on its own.
+- A few effect polygons and the body-seam data are skipped, so some monsters
+  may show small gaps.
+
+For full usage and the reverse-engineered file formats, see README.md.
