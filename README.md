@@ -1,11 +1,4 @@
 <img width="1484" height="912" alt="msedge_RskjIckbxR" src="https://github.com/user-attachments/assets/60b6d0a0-ea2e-4c51-8230-ad904e40dbb2" />
-PE2 ANIMATION STUDIO - QUICK README
-===================================
-
-View and export Parasite Eve 2 (PS1) character models and animations.
-Runs offline. Your files never leave your computer.
-
-
 START
 -----
 1. Double-click PE2_Animation_Studio.exe.
